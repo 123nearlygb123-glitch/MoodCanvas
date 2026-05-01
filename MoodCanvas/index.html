@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VibeCanvas | Generative Mood Engine</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <canvas id="vibeCanvas"></canvas>
+  
+  <div class="input-bar">
+    <input type="text" id="vibeInput" placeholder="Describe your vibe: e.g., 'soft blue squares, slow floating'" autocomplete="off" aria-label="Vibe description">
+    <button id="generateBtn" aria-label="Generate vibe">✨</button>
+  </div>
+
+  <aside class="settings-panel" id="settingsPanel" aria-hidden="false">
+    <div class="panel-header">
+      <h2>⚙️ Controls</h2>
+      <button id="toggleSettings" aria-label="Close settings">✕</button>
+    </div>
+    <div class="controls-grid">
+      <div class="control">
+        <label for="count">Particles</label>
+        <input type="range" id="count" min="10" max="400" value="100">
+        <span id="countVal">100</span>
+      </div>
+      <div class="control">
+        <label for="speed">Speed</label>
+        <input type="range" id="speed" min="0.1" max="5" step="0.1" value="1">
+        <span id="speedVal">1.0</span>
+      </div>
+      <div class="control">
+        <label for="size">Size</label>
+        <input type="range" id="size" min="1" max="20" value="5">
+        <span id="sizeVal">5</span>
+      </div>
+      <div class="control">
+        <label for="trail">Trail Opacity</label>
+        <input type="range" id="trail" min="0.01" max="0.5" step="0.01" value="0.1">
+        <span id="trailVal">0.10</span>
+      </div>
+      <div class="control">
+        <label for="force">Mouse Force</label>
+        <input type="range" id="force" min="0" max="2" step="0.1" value="0.5">
+        <span id="forceVal">0.5</span>
+      </div>
+    </div>
+    <div class="panel-actions">
+      <button id="shareBtn">🔗 Share</button>
+      <button id="saveBtn">💾 Save</button>
+      <button id="randomBtn">🎲 Random</button>
+    </div>
+  </aside>
+
+  <button id="openSettings" class="fab" aria-label="Open settings">⚙️</button>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="canvas.js"></script>
+</body>
+</html>
